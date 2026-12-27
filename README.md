@@ -4,6 +4,8 @@ A standalone, interactive guitar scale explorer built with HTML, CSS, JavaScript
 
 ## Use it
 
+[Open the live fretboard](https://steady-focus.github.io/guitar-fretboard/).
+
 Download `guitar-fretboard.html` and open it in your browser.
 
 - Choose a root note and one of 13 scales or modes.
