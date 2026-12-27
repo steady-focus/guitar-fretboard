@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fretboard · Guitar Scale Explorer</title>
+<style>
+:root{color-scheme:light;--paper:#f6f3eb;--ink:#243a35;--muted:#65736b;--teal:#156c63;--gold:#f5bb53;--line:#dbdfd4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1440px;margin:auto;padding:54px 5vw 32px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}header{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:34px}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(38px,5vw,65px);line-height:1.08;letter-spacing:-.045em;margin:12px 0}header p{margin:12px 0 0;color:var(--muted);max-width:620px}.tuning{border:1px solid var(--line);padding:12px 18px;border-radius:10px;white-space:nowrap;font-size:12px;color:var(--muted)}.tuning strong{display:block;letter-spacing:.15em;color:var(--ink);font-size:15px}.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:end;background:#fffdf8;border:1px solid var(--line);padding:22px;border-radius:14px}label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}select{appearance:auto;border:1px solid #ccd3c7;border-radius:7px;background:white;color:var(--ink);font:inherit;font-weight:600;padding:10px 32px 10px 12px;min-height:46px;max-width:100%}.control-scale{flex:1;min-width:220px}.control-scale select{width:100%}.toggle{display:flex;align-items:center;gap:8px;min-height:46px;letter-spacing:0;text-transform:none;font-size:13px;margin:0}.toggle input{accent-color:var(--teal);width:17px;height:17px}select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}.board-card{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;overflow:hidden}.board-top{padding:23px 25px 16px;display:flex;justify-content:space-between;gap:20px;align-items:center}h2{font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.25;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:4px}.legend{display:flex;gap:18px;font-size:12px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:7px}.dot{width:12px;height:12px;border-radius:50%;background:var(--teal);display:inline-block}.dot.root{background:var(--gold);border:1px solid #b4822e}.scroll{overflow:auto;padding:0 20px 8px;scrollbar-color:#a6b8ac #efeee5}svg{display:block;width:100%;min-width:920px;height:auto}svg text{font-family:system-ui,sans-serif;pointer-events:none}svg .cell{cursor:pointer;outline:none}svg .cell:focus-visible .focus-ring{stroke:#fff;stroke-width:3;opacity:1}svg .cell:hover .focus-ring{stroke:#fff;stroke-width:2;opacity:.7}.board-bottom{padding:13px 25px 17px;border-top:1px solid #ecece3;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}#inspection{font-weight:650;color:var(--ink)}.details{margin-top:25px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px}.panel{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:24px}.panel h3{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 15px}.notes{display:flex;flex-wrap:wrap;gap:9px}.note-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e5efea;border:1px solid #c9dcd3;border-radius:9px;min-width:52px;padding:8px 12px;color:var(--teal)}.note-chip.root{background:#fff0d0;border-color:#e8cb88;color:#6b4b12}.note-chip strong{font-size:20px}.note-chip small{font-size:11px}.description{font-size:14px;color:var(--muted);margin:18px 0 0}.formula{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:13px}.formula dt{color:var(--muted)}.formula dd{margin:0;font-weight:600;word-spacing:3px}.tip{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:17px 0 0}details{margin-top:24px;border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:var(--muted)}summary{cursor:pointer;font-weight:650;color:var(--ink)}details p{max-width:850px}footer{margin-top:28px;display:flex;justify-content:space-between;gap:15px;font-size:11px;color:var(--muted)}@media(max-width:700px){main{padding:28px 18px}header{display:block}.tuning{display:inline-block;margin-top:18px}.controls{padding:16px;gap:14px}.control-scale{order:1;flex-basis:100%}.board-top{align-items:start;flex-direction:column;padding:20px}.details{grid-template-columns:1fr}.panel{padding:20px}.board-bottom{padding:13px 20px}.formula{grid-template-columns:80px 1fr}footer{flex-direction:column;gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">A little music theory, made visible</div><h1>Find your way<br>around the fretboard.</h1><p>Pick a root. Explore a scale. See how the same notes connect across every string and octave.</p></div><div class="tuning">STANDARD TUNING · LOW TO HIGH<strong>E A D G B E</strong></div></header>
+<section class="controls" aria-label="Fretboard settings">
+<div><label for="root">Root note</label><select id="root"><option>C</option><option>C♯</option><option>D♭</option><option>D</option><option>D♯</option><option>E♭</option><option selected>E</option><option>F</option><option>F♯</option><option>G♭</option><option>G</option><option>G♯</option><option>A♭</option><option>A</option><option>A♯</option><option>B♭</option><option>B</option></select></div>
+<div class="control-scale"><label for="scale">Scale / mode</label><select id="scale"></select></div>
+<div><label for="labels">Note labels</label><select id="labels"><option value="notes">Note names</option><option value="degrees">Scale degrees</option></select></div>
+<div><label for="frets">Fret range</label><select id="frets"><option value="12">0–12 frets</option><option value="24" selected>0–24 frets</option></select></div>
+<label class="toggle"><input type="checkbox" id="allNotes">Show other notes</label>
+</section>
+<section class="board-card" aria-labelledby="scaleTitle"><div class="board-top"><div><h2 id="scaleTitle"></h2><div class="subtitle">High E at the top · open strings at fret 0</div></div><div class="legend"><span><i class="dot root"></i>Root · every octave</span><span><i class="dot"></i>Other scale notes</span></div></div>
+<div class="scroll" id="boardScroll"><svg id="fretboard" role="group" aria-label="Interactive guitar fretboard"></svg></div>
+<div class="board-bottom"><span id="inspection" role="status" aria-live="polite">Select a note to explore it.</span><span>Scroll to explore · Tab to enter · arrow keys to move · Enter to select</span></div></section>
+<section class="details" aria-label="Scale reference"><div class="panel"><h3>Your scale, one octave</h3><div class="notes" id="scaleNotes"></div><p class="description" id="description"></p></div><div class="panel"><h3>The formula</h3><dl class="formula"><dt>Degrees</dt><dd id="degreeFormula"></dd><dt>Steps</dt><dd id="stepFormula"></dd><dt>Semitones</dt><dd id="semitoneFormula"></dd></dl><p class="tip">H = 1 fret · W = 2 frets · WH = 3 frets<br>Steps include the final jump back to the root, one octave up.</p></div></section>
+<details><summary>How to read the fretboard</summary><p>Each fret raises a note by one semitone (a half step). Two frets make a whole step. The open strings are E2, A2, D3, G3, B3 and E4 from lowest to highest. Fret 12 repeats an open string one octave higher; fret 24 repeats it two octaves higher. Gold always marks your chosen root, at every octave. Teal marks the remaining notes in your scale.</p><p>Scale degrees compare notes with the major scale: ♭ lowers a degree by one semitone, and ♯ raises it by one. Modes rotate the major scale’s step pattern. Pick a different root to transpose the entire pattern. Pentatonic scales have five notes, the blues scale has six, and the other scales here have seven.</p><p>Melodic minor here uses the jazz form (raised sixth and seventh in both directions). In classical melodic minor, the descending form commonly follows natural minor. Some keys need spellings such as E♯, C♭ or double accidentals to preserve the degree names.</p></details>
+<footer><span>FRETBOARD / An interactive scale companion</span><span>13 scales & modes · 6 strings · 12 notes, endless connections</span></footer>
+</main>
+<script>
+'use strict';
+
+/*
+ * GUITAR SCALE EXPLORER
+ * --------------------
+ * This script is self-contained: no libraries, network requests or audio.
+ *
+ * Data flow:
+ *   settings change → render() → context() → renderBoard()
+ *   note interaction → inspect() → renderBoard()
+ *
+ * Musical pitches use two related representations:
+ *   - Pitch classes (0–11, with C = 0) identify notes regardless of octave.
+ *   - MIDI pitch numbers identify sounding notes including their octave.
+ *     They are used only for calculations here, not for MIDI playback.
+ */
+
+// Each interval is a semitone offset from the root, not a step to the next note.
+// The matching degree at the same array index supplies its musical spelling.
+// To add a scale, keep intervals ascending, start at 0 and omit the octave (12).
+// The group field places the scale in the corresponding dropdown section.
+const SCALES = [
+ {name:'Major (Ionian)',group:'Essential foundation',intervals:[0,2,4,5,7,9,11],degrees:['1','2','3','4','5','6','7'],description:'Bright and resolved. The seven-note foundation of major-key harmony.'},
+ {name:'Natural Minor (Aeolian)',group:'Essential foundation',intervals:[0,2,3,5,7,8,10],degrees:['1','2','♭3','4','5','♭6','♭7'],description:'Reflective and emotional, with a flattened third, sixth and seventh.'},
+ {name:'Minor Pentatonic',group:'Essential foundation',intervals:[0,3,5,7,10],degrees:['1','♭3','4','5','♭7'],description:'Five essential notes for rock and blues. Natural minor without its second and sixth.'},
+ {name:'Major Pentatonic',group:'Essential foundation',intervals:[0,2,4,7,9],degrees:['1','2','3','5','6'],description:'Open and upbeat. A five-note major sound heard in country, folk and classic rock.'},
+ {name:'Blues Scale',group:'Essential foundation',intervals:[0,3,5,6,7,10],degrees:['1','♭3','4','♭5','5','♭7'],description:'Minor pentatonic with an added flattened fifth: the blue note brings tension and grit.'},
+ {name:'Dorian',group:'Common modes',intervals:[0,2,3,5,7,9,10],degrees:['1','2','♭3','4','5','6','♭7'],description:'A minor sound with a natural sixth, giving it a soulful, jazzy lift. The second mode of major.'},
+ {name:'Phrygian',group:'Common modes',intervals:[0,1,3,5,7,8,10],degrees:['1','♭2','♭3','4','5','♭6','♭7'],description:'Dark and tense, with a distinctive flattened second. The third mode of major.'},
+ {name:'Lydian',group:'Common modes',intervals:[0,2,4,6,7,9,11],degrees:['1','2','3','♯4','5','6','7'],description:'Dreamy and bright: a major scale with a raised fourth. The fourth mode of major.'},
+ {name:'Mixolydian',group:'Common modes',intervals:[0,2,4,5,7,9,10],degrees:['1','2','3','4','5','6','♭7'],description:'A major sound with a flattened seventh, familiar in bluesy rock and jam-band grooves. The fifth mode of major.'},
+ {name:'Locrian',group:'Common modes',intervals:[0,1,3,5,6,8,10],degrees:['1','♭2','♭3','4','♭5','♭6','♭7'],description:'Unsettled and diminished, with a flattened second and fifth. The seventh mode of major.'},
+ {name:'Harmonic Minor',group:'Specialized & exotic',intervals:[0,2,3,5,7,8,11],degrees:['1','2','♭3','4','5','♭6','7'],description:'Dramatic minor with a raised seventh. The three-fret leap from ♭6 to 7 creates its distinctive tension.'},
+ {name:'Melodic Minor',group:'Specialized & exotic',intervals:[0,2,3,5,7,9,11],degrees:['1','2','♭3','4','5','6','7'],description:'Minor with a natural sixth and seventh. This jazz form uses the same notes ascending and descending.'},
+ {name:'Phrygian Dominant',group:'Specialized & exotic',intervals:[0,1,4,5,7,8,10],degrees:['1','♭2','3','4','5','♭6','♭7'],description:'A major third meets a flattened second for an intense, dramatic sound. The fifth mode of harmonic minor.'}
+];
+// DOM lookup shortcut; all referenced elements appear before this script.
+const $ = id => document.getElementById(id);
+
+// Natural-note pitch classes and fallback names for notes outside the scale.
+// Scale notes are spelled separately so, for example, F major uses B♭, not A♯.
+const NATURAL = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const SHARPS = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const FLATS = ['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+const STRINGS = [64,59,55,50,45,40]; // High E down to low E, MIDI pitches.
+
+// JavaScript's remainder can be negative. Wrap both positive and negative
+// offsets into 0–11 so comparisons work across C and between octaves.
+const mod = n => ((n % 12) + 12) % 12;
+
+// Root options contain a natural letter and, optionally, one sharp or flat.
+const rootPitch = name => mod(NATURAL[name[0]] + (name.includes('♯') ? 1 : name.includes('♭') ? -1 : 0));
+
+/** Spell a pitch using the letter required by its degree relative to the root. */
+function spellNote(root, degree, pitch) {
+ const letters = 'CDEFGAB';
+ // Count letters independently of accidentals: a third above any F is an A.
+ const letter = letters[(letters.indexOf(root[0]) + Number(degree.match(/[1-7]/)[0]) - 1) % 7];
+ // Find the smallest signed alteration from that natural letter to the pitch.
+ // Repeating the accidental also supports theoretical double sharps/flats.
+ const difference = mod(pitch - NATURAL[letter] + 6) - 6;
+ return letter + (difference > 0 ? '♯'.repeat(difference) : '♭'.repeat(-difference));
+}
+
+// Convert root-relative offsets to adjacent fret distances. The last step
+// closes the octave: major [0,2,4,5,7,9,11] becomes [2,2,1,2,2,2,1].
+function stepPattern(intervals) {
+ return intervals.map((value,index) => (intervals[index + 1] ?? 12) - value);
+}
+
+// Build the grouped scale menu from the same data used to draw the fretboard.
+// Option values retain the original array indices across dropdown groups.
+for (const group of [...new Set(SCALES.map(scale => scale.group))]) {
+ const optgroup = document.createElement('optgroup'); optgroup.label = group;
+ SCALES.forEach((scale,index) => {if (scale.group === group) {const option=document.createElement('option');option.value=index;option.textContent=scale.name;optgroup.append(option);}});
+ $('scale').append(optgroup);
+}
+
+// String indices are zero-based, top to bottom; fret 0 means an open string.
+// selected controls the inspection readout and dashed ring. cursor controls
+// the single Tab stop; arrow keys move it without tabbing through every note.
+let selected = null;
+let cursor = {string:0,fret:0};
+const svgNS = 'http://www.w3.org/2000/svg';
+
+// SVG nodes require their namespace when created in an HTML document.
+// textContent keeps labels as plain text rather than interpreting HTML.
+function el(tag, attrs = {}, content) {
+ const node = document.createElementNS(svgNS, tag);
+ for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+ if (content !== undefined) node.textContent=content;
+ return node;
+}
+
+/** Read the current key/scale and calculate its correctly spelled note names. */
+function context() {
+ const scale=SCALES[Number($('scale').value)];
+ const root=$('root').value; const pitch=rootPitch(root);
+ const names=scale.intervals.map((interval,index)=>spellNote(root,scale.degrees[index],mod(pitch+interval)));
+ return {scale,root,pitch,names};
+}
+
+/** Resolve a string/fret position; index -1 means the note is outside the scale. */
+function noteInfo(string,fret,ctx) {
+ // One fret raises the open-string pitch by exactly one semitone.
+ const midi=STRINGS[string]+fret;
+ // Subtract the root and discard the octave to test scale membership.
+ const index=ctx.scale.intervals.indexOf(mod(midi-ctx.pitch));
+ const name=index>=0 ? ctx.names[index] : (ctx.root.includes('♭') ? FLATS : SHARPS)[mod(midi)];
+ // MIDI 60 is C4. This octave describes sounding pitch even for names like B♯.
+ return {midi,index,name,octave:Math.floor(midi/12)-1};
+}
+
+// Update the live readout and redraw the selection ring for a chosen position.
+function inspect(string,fret) {
+ selected={string,fret};
+ const ctx=context(), note=noteInfo(string,fret,ctx);
+ $('inspection').textContent=`${note.name} (octave ${note.octave}) · String ${string+1} · ${fret===0?'Open string':`Fret ${fret}`} · ${note.index===0?'Root':note.index>0?`Degree ${ctx.scale.degrees[note.index]}`:'Outside this scale'}`;
+ // Octave numbers describe sounding pitch, including enharmonic spellings.
+ renderBoard(ctx);
+}
+
+/** Rebuild the SVG from current settings and selection state. */
+function renderBoard(ctx) {
+ // Geometry uses SVG viewBox units. Equal fret widths favour readable labels
+ // over physically accurate fret spacing; the scroll container handles width.
+ const board=$('fretboard'), frets=Number($('frets').value), spacing=62, start=90, top=65, row=51;
+ const width=start+frets*spacing+28;
+ // Keep the keyboard cursor valid when switching from 24 frets to 12.
+ cursor.fret=Math.min(cursor.fret,frets);
+ board.replaceChildren(); board.setAttribute('viewBox',`0 0 ${width} 395`);
+ board.style.minWidth=`${frets===24?1550:920}px`;
+ board.setAttribute('aria-label',`${ctx.root} ${ctx.scale.name} fretboard. String 1 is high E. Use arrow keys to explore and Enter to select.`);
+ board.append(el('rect',{x:start,y:38,width:frets*spacing,height:310,rx:4,fill:'#303f37'}));
+ // Subtle horizontal grain, deliberately drawn without external image assets.
+ for(let y=44;y<348;y+=13) board.append(el('path',{d:`M ${start} ${y} H ${width-28}`,stroke:'#728370','stroke-opacity':'.08'}));
+ // Conventional fretboard inlays, with double dots at octave frets 12 and 24.
+ const markers=[3,5,7,9,12,15,17,19,21,24];
+ for(const fret of markers.filter(f=>f<=frets)) {
+ const x=start+(fret-.5)*spacing;
+ for(const y of fret%12===0?[top+row*1.5,top+row*3.5]:[top+row*2.5]) board.append(el('circle',{cx:x,cy:y,r:7,fill:'#98a28e',opacity:'.30'}));
+ }
+ // Draw fret wires and numbers. The thicker line at fret 0 is the nut.
+ for(let fret=0;fret<=frets;fret++) {
+ const x=start+fret*spacing;
+ board.append(el('line',{x1:x,y1:38,x2:x,y2:348,stroke:fret===0?'#e2d9c1':'#a5ada0','stroke-width':fret===0?7:2}));
+ board.append(el('text',{x:fret===0?start-32:start+(fret-.5)*spacing,y:377,'text-anchor':'middle',fill:'#65736b','font-size':12},fret));
+ }
+ // Draw the six strings from high E to low E, increasing line thickness.
+ STRINGS.forEach((midi,string)=>{
+ const y=top+string*row;
+ board.append(el('text',{x:16,y:y+5,fill:'#65736b','font-size':13},`${string+1}`));
+ board.append(el('line',{x1:40,y1:y,x2:width-28,y2:y,stroke:'#d2cfb9','stroke-width':1+string*.46,opacity:'.8'}));
+ for(let fret=0;fret<=frets;fret++) {
+ // Fretted notes sit midway between wires; open notes sit left of the nut.
+ const x=fret===0?start-32:start+(fret-.5)*spacing, note=noteInfo(string,fret,ctx), isRoot=note.index===0, included=note.index>=0;
+ // Every position is an accessible button, including unhighlighted notes.
+ // Roving tabindex gives the whole fretboard just one keyboard entry point.
+ const group=el('g',{class:'cell',id:`cell-${string}-${fret}`,role:'button',tabindex:cursor.string===string&&cursor.fret===fret?0:-1,'aria-label':`${note.name}, sounding octave ${note.octave}, string ${string+1}, ${fret===0?'open':`fret ${fret}`}, ${isRoot?'root':included?`degree ${ctx.scale.degrees[note.index]}`:'outside scale'}`});
+ // A transparent rectangle keeps the full cell clickable even without a dot.
+ group.append(el('rect',{x:x-26,y:y-24,width:52,height:48,fill:'transparent'}));
+ // Gold always identifies a root, teal other scale tones; optional outsiders
+ // use subdued colours. Degree labels apply only to notes within the scale.
+ if(included||$('allNotes').checked) {
+ group.append(el('circle',{cx:x,cy:y,r:18,fill:isRoot?'#f5bb53':included?'#167c70':fret===0?'#e5e6db':'#3d4e43',stroke:isRoot?'#ffd886':included?'#68afa0':'#7d8d7a','stroke-width':1}));
+ const label=$('labels').value==='degrees'&&included?ctx.scale.degrees[note.index]:note.name;
+ group.append(el('text',{x,y:y+4.5,'text-anchor':'middle',fill:isRoot?'#3e3019':included?'#ffffff':fret===0?'#65736b':'#c1cbbb','font-size':label.length>2?11:13,'font-weight':included?650:400},label));
+ }
+ // Selection persists across redraws; hover/keyboard focus has its own ring.
+ if(selected?.string===string&&selected?.fret===fret) group.append(el('circle',{cx:x,cy:y,r:22,fill:'none',stroke:fret===0?'#156c63':'#ffffff','stroke-width':2,'stroke-dasharray':'3 3'}));
+ group.append(el('circle',{class:'focus-ring',cx:x,cy:y,r:23,fill:'none',opacity:0}));
+ // inspect() replaces all SVG nodes, so restore focus to the new matching cell.
+ group.addEventListener('click',()=>{cursor={string,fret};inspect(string,fret);$(`cell-${string}-${fret}`).focus({preventScroll:true});});
+ group.addEventListener('keydown',event=>{
+ // Clamp movement at the board edges. Prevent default page scrolling when
+ // arrows/Space are used; arrow-key focus can reveal offscreen fret cells.
+ const moves={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]};
+ if(moves[event.key]) {event.preventDefault();const [ds,df]=moves[event.key];cursor={string:Math.max(0,Math.min(5,string+ds)),fret:Math.max(0,Math.min(frets,fret+df))};inspect(cursor.string,cursor.fret);$(`cell-${cursor.string}-${cursor.fret}`).focus();}
+ else if(event.key==='Enter'||event.key===' ') {event.preventDefault();cursor={string,fret};inspect(string,fret);$(`cell-${string}-${fret}`).focus({preventScroll:true});}
+ });
+ board.append(group);
+ }
+ });
+}
+
+/** Refresh the scale reference panels and fretboard after a settings change. */
+function render() {
+ const ctx=context();
+ $('scaleTitle').textContent=`${ctx.root} ${ctx.scale.name}`;
+ $('description').textContent=ctx.scale.description;
+ $('degreeFormula').textContent=ctx.scale.degrees.join(' – ');
+ // Derive the step formula from intervals, avoiding a second set of scale data.
+ const steps=stepPattern(ctx.scale.intervals);
+ $('stepFormula').textContent=steps.map(n=>({1:'H',2:'W',3:'WH'})[n]??`${n}H`).join(' – ');
+ $('semitoneFormula').textContent=ctx.scale.intervals.join(', ');
+ // Show one octave of note names, each paired with its scale degree.
+ $('scaleNotes').replaceChildren();
+ ctx.names.forEach((name,index)=>{
+ const chip=document.createElement('div');chip.className=`note-chip${index===0?' root':''}`;
+ const strong=document.createElement('strong');strong.textContent=name;
+ const degree=document.createElement('small');degree.textContent=index===0?'1 · root':ctx.scale.degrees[index];
+ chip.append(strong,degree);$('scaleNotes').append(chip);
+ });
+ // Recalculate the selected note under the new settings. Clear the selection
+ // only if its fret is no longer visible after reducing the fret range.
+ if(selected&&selected.fret<=Number($('frets').value)) inspect(selected.string,selected.fret);
+ else {selected=null;$('inspection').textContent='Select a note to explore it.';renderBoard(ctx);}
+}
+
+// All settings share one update path. The script runs after the markup, so
+// controls already exist and the initial render needs no DOMContentLoaded hook.
+for(const id of ['root','scale','labels','frets','allNotes']) $(id).addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
